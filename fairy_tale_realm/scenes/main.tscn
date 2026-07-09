@@ -1,0 +1,312 @@
+[gd_scene load_steps=17 format=3 uid="uid://main_001"]
+
+[ext_resource type="PackedScene" uid="uid://turtle_001" path="res://scenes/turtle.tscn" id="2_turtle"]
+[ext_resource type="PackedScene" uid="uid://rabbit_001" path="res://scenes/rabbit.tscn" id="3_rabbit"]
+[ext_resource type="PackedScene" uid="uid://race_mgr_001" path="res://scenes/race_manager.tscn" id="4_race_mgr"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="5_main"]
+[ext_resource type="Texture2D" path="res://assets/background.png" id="6_bg"]
+[ext_resource type="Texture2D" path="res://assets/ground.png" id="7_ground"]
+[ext_resource type="Texture2D" path="res://assets/turtle.png" id="8_turtle"]
+[ext_resource type="Texture2D" path="res://assets/rabbit.png" id="9_rabbit"]
+
+[sub_resource type="StyleBoxFlat" id="sub_progress_bar"]
+bg_color = Color(0.2, 0.2, 0.2, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.4, 0.4, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="sub_turtle_bar"]
+bg_color = Color(0.15, 0.75, 0.3, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="sub_rabbit_bar"]
+bg_color = Color(1, 0.6, 0.2, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="sub_btn_normal"]
+bg_color = Color(0.2, 0.5, 0.8, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.7, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="sub_btn_hover"]
+bg_color = Color(0.25, 0.6, 0.9, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.8, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="sub_inventory_panel"]
+bg_color = Color(0.08, 0.06, 0.04, 0.97)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.5, 0.4, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="sub_item_slot"]
+bg_color = Color(0.15, 0.12, 0.08, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.25, 0.15, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Main" type="Node2D"]
+script = ExtResource("5_main")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Sky" type="TextureRect" parent="World"]
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("6_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Clouds" type="Node2D" parent="World"]
+
+[node name="Cloud1" type="ColorRect" parent="World/Clouds"]
+offset_left = 200.0
+offset_top = 60.0
+offset_right = 320.0
+offset_bottom = 100.0
+color = Color(1, 1, 1, 0.6)
+
+[node name="Cloud2" type="ColorRect" parent="World/Clouds"]
+offset_left = 600.0
+offset_top = 40.0
+offset_right = 750.0
+offset_bottom = 85.0
+color = Color(1, 1, 1, 0.5)
+
+[node name="Cloud3" type="ColorRect" parent="World/Clouds"]
+offset_left = 900.0
+offset_top = 90.0
+offset_right = 1030.0
+offset_bottom = 130.0
+color = Color(1, 1, 1, 0.55)
+
+[node name="Ground" type="TextureRect" parent="World"]
+offset_top = 400.0
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("7_ground")
+expand_mode = 1
+stretch_mode = 2
+
+[node name="GroundBody" type="StaticBody2D" parent="World"]
+position = Vector2(0, 0)
+
+[node name="TrackCollision" type="CollisionPolygon2D" parent="World/GroundBody"]
+polygon = PackedVector2Array(80, 380, 280, 360, 500, 320, 700, 280, 900, 320, 1100, 360, 1230, 380, 1230, 720, 80, 720)
+
+[node name="RaceTrack" type="Line2D" parent="World"]
+points = PackedVector2Array(80, 380, 280, 360, 500, 320, 700, 280, 900, 320, 1100, 360, 1230, 380)
+width = 40.0
+default_color = Color(0.65, 0.5, 0.3, 0.6)
+joint_mode = 2
+antialiased = true
+
+[node name="RaceTrackShadow" type="Line2D" parent="World"]
+points = PackedVector2Array(80, 380, 280, 360, 500, 320, 700, 280, 900, 320, 1100, 360, 1230, 380)
+width = 56.0
+default_color = Color(0.2, 0.15, 0.1, 0.25)
+joint_mode = 2
+antialiased = true
+z_index = -1
+
+[node name="StartLine" type="ColorRect" parent="World"]
+offset_left = 72.0
+offset_top = 360.0
+offset_right = 88.0
+offset_bottom = 400.0
+color = Color(1, 1, 1, 0.9)
+
+[node name="StartSign" type="Label" parent="World"]
+offset_left = 40.0
+offset_top = 325.0
+offset_right = 120.0
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(0.2, 0.7, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+text = "Start"
+horizontal_alignment = 1
+
+[node name="FinishLine" type="ColorRect" parent="World"]
+offset_left = 1216.0
+offset_top = 360.0
+offset_right = 1232.0
+offset_bottom = 400.0
+color = Color(1, 0.2, 0.2, 0.9)
+
+[node name="FinishSign" type="Label" parent="World"]
+offset_left = 1180.0
+offset_top = 325.0
+offset_right = 1260.0
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(0.9, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 18
+text = "Finish"
+horizontal_alignment = 1
+
+[node name="HiddenPath" type="Line2D" parent="World"]
+visible = false
+points = PackedVector2Array(500, 320, 700, 280, 900, 320)
+width = 16.0
+default_color = Color(0.8, 0.6, 0.1, 0.85)
+joint_mode = 2
+antialiased = true
+
+[node name="Turtle" parent="." instance=ExtResource("2_turtle")]
+position = Vector2(180, 340)
+
+[node name="Rabbit" parent="." instance=ExtResource("3_rabbit")]
+position = Vector2(360, 360)
+
+[node name="RaceManager" parent="." instance=ExtResource("4_race_mgr")]
+turtle_path = NodePath("../Turtle")
+rabbit_path = NodePath("../Rabbit")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 720
+limit_smoothed = true
+drag_left_margin = 0.3
+drag_right_margin = 0.3
+smoothing_enabled = true
+smoothing_speed = 8.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 50
+
+[node name="TopBar" type="PanelContainer" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 12.0
+offset_right = 200.0
+offset_bottom = 52.0
+grow_horizontal = 2
+
+[node name="TimeLabel" type="Label" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+text = "8:00 AM"
+
+[node name="ItemCount" type="Label" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.6, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+text = "Items: 0"
+
+[node name="InventoryBtn" type="Button" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -140.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("sub_btn_normal")
+theme_override_styles/hover = SubResource("sub_btn_hover")
+theme_override_font_sizes/font_size = 18
+text = "Inventory"
+
+[node name="InventoryPanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -200.0
+offset_right = 250.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("sub_inventory_panel")
+
+[node name="InventoryTitle" type="Label" parent="HUD/InventoryPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+text = "Inventory"
+
+[node name="InventoryScroll" type="ScrollContainer" parent="HUD/InventoryPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="InventoryList" type="VBoxContainer" parent="HUD/InventoryPanel/InventoryScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="CloseInventory" type="Button" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -90.0
+offset_top = 220.0
+offset_right = -20.0
+offset_bottom = 256.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("sub_btn_normal")
+theme_override_styles/hover = SubResource("sub_btn_hover")
+theme_override_font_sizes/font_size = 16
+text = "Close"
+
+[node name="AnalysisTip" type="Label" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -130.0
+offset_right = 200.0
+offset_bottom = -105.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+text = "Tip: Press S to analyze, E to interact near turtle"

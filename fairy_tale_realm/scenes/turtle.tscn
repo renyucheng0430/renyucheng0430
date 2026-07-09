@@ -1,0 +1,119 @@
+[gd_scene load_steps=8 format=3 uid="uid://turtle_001"]
+
+[ext_resource type="Script" path="res://scripts/turtle.gd" id="1_turtle"]
+[ext_resource type="Texture2D" path="res://assets/turtle.png" id="2_turtle_tex"]
+
+[sub_resource type="RectangleShape2D" id="sub_body"]
+size = Vector2(56, 40)
+
+[sub_resource type="Animation" id="anim_idle"]
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -20), Vector2(0, -22), Vector2(0, -20)]
+}
+
+[sub_resource type="Animation" id="anim_walk"]
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -20), Vector2(2, -23), Vector2(0, -20)]
+}
+
+[sub_resource type="Animation" id="anim_victory"]
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.15, 1.15), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_turtle"]
+_data = {
+"idle": SubResource("anim_idle"),
+"victory": SubResource("anim_victory"),
+"walk": SubResource("anim_walk")
+}
+
+[node name="Turtle" type="CharacterBody2D"]
+position = Vector2(300, 360)
+script = ExtResource("1_turtle")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("sub_body")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -20)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("2_turtle_tex")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_turtle")
+}
+autoplay = "idle"
+
+[node name="ThoughtBubble" type="Control" parent="."]
+offset_left = 20.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = -20.0
+
+[node name="ThoughtLabel" type="Label" parent="ThoughtBubble"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "..."
+
+[node name="MuscleIndicator" type="Sprite2D" parent="."]
+position = Vector2(0, -50)
+
+
+[node name="StateBadge" type="Label" parent="."]
+offset_left = -30.0
+offset_top = -60.0
+offset_right = 30.0
+offset_bottom = -42.0
+theme_override_colors/font_color = Color(0.6, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+text = "乌龟"

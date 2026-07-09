@@ -1,0 +1,141 @@
+[gd_scene load_steps=8 format=3 uid="uid://rabbit_001"]
+
+[ext_resource type="Script" path="res://scripts/rabbit.gd" id="1_rabbit"]
+[ext_resource type="Texture2D" path="res://assets/rabbit.png" id="2_rabbit_tex"]
+
+[sub_resource type="RectangleShape2D" id="sub_body"]
+size = Vector2(44, 50)
+
+[sub_resource type="Animation" id="anim_idle"]
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -25), Vector2(0, -28), Vector2(0, -25)]
+}
+
+[sub_resource type="Animation" id="anim_sleep"]
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.1, 0.0]
+}
+
+[sub_resource type="Animation" id="anim_hop"]
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -25), Vector2(0, -35), Vector2(0, -25)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rabbit"]
+_data = {
+"hop": SubResource("anim_hop"),
+"idle": SubResource("anim_idle"),
+"sleep": SubResource("anim_sleep")
+}
+
+[node name="Rabbit" type="CharacterBody2D"]
+position = Vector2(320, 360)
+script = ExtResource("1_rabbit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("sub_body")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -25)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_rabbit_tex")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_rabbit")
+}
+autoplay = "idle"
+
+[node name="ThoughtBubble" type="Control" parent="."]
+offset_left = 20.0
+offset_top = -90.0
+offset_right = 80.0
+offset_bottom = -30.0
+
+[node name="ThoughtLabel" type="Label" parent="ThoughtBubble"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "..."
+
+[node name="SleepIndicator" type="Control" parent="."]
+offset_left = 30.0
+offset_top = -110.0
+offset_right = 100.0
+offset_bottom = -70.0
+visible = false
+
+[node name="ZZZ" type="Label" parent="SleepIndicator"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -15.0
+offset_right = 25.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5, 0.7, 1, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "ZZZ"
+
+[node name="InteractLabel" type="Label" parent="."]
+offset_left = -30.0
+offset_top = 28.0
+offset_right = 30.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.4, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+text = "[E] Interact"
