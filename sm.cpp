@@ -17,6 +17,7 @@ int main()
             cout<<n;
             goto end;
         }
+        n++;
     }
     end:
 	return 0; 
