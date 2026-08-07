@@ -22,11 +22,11 @@ int main()
     {
         if (arr[i])
         {
-            cout<<"YES"<<endl;
+            cout<<"Yes"<<endl;
         }
         else
         {
-            cout<<"NO"<<endl;
+            cout<<"No"<<endl;
         }
     }
 	return 0; 
