@@ -5,7 +5,7 @@ int main()
     int a,b,c,d;
     cin>>a>>b>>c>>d;
     int s=0,ss=0;
-    s=(c-a)*60-a+d;
+    s=(c-a)*60-b+d;
     ss=s/60;
     s=s%60;
     cout<<ss<<' '<<s;
