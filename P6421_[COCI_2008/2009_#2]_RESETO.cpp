@@ -4,6 +4,10 @@ int main()
 {
     int n,k;
     cin>>n>>k;
+    for (size_t i = 0; i < n; i++)
+    {
+        
+    }
     
 	return 0; 
 }
