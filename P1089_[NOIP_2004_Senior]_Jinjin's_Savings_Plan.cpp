@@ -18,5 +18,10 @@ int main()
             return 0;
         }
     }
+	if (s>0)
+	{
+        s+=c+c*0.2;
+		cout<<s;
+	}
 	return 0; 
 }
