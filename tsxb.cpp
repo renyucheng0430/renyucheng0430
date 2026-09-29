@@ -1,6 +1,6 @@
 #include<bits/stdc++.h> 
 using namespace std;
-long long arr[1009],arr1[2009];
+long long arr[1009],arr1[1009];
 int main()
 {
     int n,p;
@@ -13,5 +13,6 @@ int main()
     {
         cin>>arr1[i];
     }
+    
 	return 0; 
 }

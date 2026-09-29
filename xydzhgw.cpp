@@ -1,23 +1,19 @@
 #include<bits/stdc++.h> 
 using namespace std;
+int arr[1009]={};
 int main()
 {
-    int m,n,z=0;
-    cin>>m>>n;
-    vector<int> v(m+1, 0);
-    int p,k;
+    int n,d;
+    cin>>n>>d;
+    int a=0;
+    for (int i=0;i<d;i++)
+    {
+        cin>>a;
+        arr[a]+=i+1;
+    }
     for (int i=0;i<n;i++)
     {
-        cin>>p>>k;
-        if (k<v[p] || v[p]==0)
-        {
-            v[p]=k;
-        }
+        cout<<arr[i]<<' ';
     }
-    for (int i=0;i<m;i++)
-    {
-        z+=v[i+1];
-    }
-    cout<<z<<endl;
 	return 0; 
 }
