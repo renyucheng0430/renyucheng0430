@@ -2,7 +2,7 @@
 using namespace std;
 bool String_validity(string s)
 {
-    bool a=true;
+    bool a=false;
     for (int i=0;i<s.length();i++)
     {
         if (s[i]=='(')
@@ -17,7 +17,7 @@ bool String_validity(string s)
                else
                {
                     a=false;
-                    break;
+                    continue;
                }
            }
         }
@@ -33,7 +33,7 @@ bool String_validity(string s)
                else 
                {
                     a=false;
-                    break;
+                    continue;
                }
            }
         }
@@ -49,7 +49,7 @@ bool String_validity(string s)
                else
                {
                     a=false;
-                    break;
+                    continue;
                }
            }
         }
