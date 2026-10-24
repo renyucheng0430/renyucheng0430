@@ -8,14 +8,14 @@ int main()
     {
         string s;
         cin>>s;
-        for(int i=0;i<s.size();i++)
-    {
-        if(s[i]=='A' || s[i]=='a')
+            for(int i=0;i<s.size();i++)
         {
-            s[i]=toupper(s[i]);
+            if(s[i]=='A' || s[i]=='a')
+            {
+                s[i]=toupper(s[i]);
+            }
         }
-    }
-    cout<<s<<endl;
+        cout<<s<<endl;
     }
 	return 0; 
 }
