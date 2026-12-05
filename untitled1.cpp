@@ -1,30 +1,24 @@
 #include<bits/stdc++.h>
 using namespace std;
-int arr[1009];
-bool is (int x)
-{
-	int k=sqrt(x);
-	if(k*k==x){
-		return true;
-	}else{
-		return false;
+char s[105], s1[105];
+int main() {
+	cin >> s >> s1;
+	int len1 = strlen(s), len2 = strlen(s1);
+	if (len1 < len2 || len2 <= 0) {
+		cout << -1;
+		return 0;
 	}
-}
-int main()
-{
-	ios::sync_with_stdio(false);
-	int n,ans=0;
-	cin>>n;
-	for(int i=0;i<n;i++){
-		cin>>arr[i];
-	}
-	for(int i=0;i<n;i++){
-		for(int j=i+1;j<n;j++){
-			if(is(i+j)){
-				ans++;
+	for (int i = 0; i <= len1-len2; i++) {
+		int j;
+		for (j = 0; j < len2; j++) {
+			if (s[i + j] != s1[j]) {
+				break;
 			}
 		}
+		if (j == len2) {
+			cout << i;
+			return 0;
+		}
 	}
-	cout<<ans;
-	return 0; 
+	return 0;
 }
